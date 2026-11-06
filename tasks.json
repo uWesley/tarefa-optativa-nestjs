@@ -1,7 +1,7 @@
 [
   {
     "id": "1793972180707",
-    "title": "Configurar o NestJS",
-    "description": "Criar a minha primeira tarefa pelo Thunder Client"
+    "title": "Tarefa Optativa NestJS - IPPD",
+    "description": "Implementar rotas (CRUD) e persistência de dados em JSON para a disciplina de IPPD."
   }
 ]
