@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciador IPPD - Tarefas e Usuários</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>Painel de Gerenciamento</h1>
+        <p class="subtitle">Integração FrontEnd (Vanilla JS) com API REST NestJS</p>
+      </div>
+      <span class="api-badge">API: localhost:3000</span>
+    </header>
+
+    <div id="feedback-message" class="feedback hidden" role="status" aria-live="polite"></div>
+
+    <nav class="tabs" aria-label="Módulos da aplicação">
+      <button type="button" id="tab-tasks" class="tab-btn active" data-target="tasks-section">
+        Tarefas (<span id="tasks-count">0</span>)
+      </button>
+      <button type="button" id="tab-users" class="tab-btn" data-target="users-section">
+        Usuários (<span id="users-count">0</span>)
+      </button>
+    </nav>
+
+    <!-- Módulo: Tasks -->
+    <section id="tasks-section" class="module-section">
+      <div class="card form-card">
+        <h2>Nova Tarefa</h2>
+        <form id="task-form" class="entity-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-title">Título *</label>
+              <input
+                type="text"
+                id="task-title"
+                name="title"
+                placeholder="Ex.: Estudar NestJS"
+                required
+              />
+            </div>
+            <div class="form-group form-group-small">
+              <label for="task-status">Status</label>
+              <select id="task-status" name="status">
+                <option value="Pendente">Pendente</option>
+                <option value="Em andamento">Em andamento</option>
+                <option value="Concluída">Concluída</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="task-description">Descrição *</label>
+            <textarea
+              id="task-description"
+              name="description"
+              rows="2"
+              placeholder="Descreva os detalhes da tarefa..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="create-task-btn" class="btn btn-primary">
+              Cadastrar Tarefa
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="list-header">
+        <h2>Tarefas Cadastradas</h2>
+        <button type="button" id="refresh-tasks-btn" class="btn btn-refresh">
+          Atualizar lista
+        </button>
+      </div>
+      <ul id="tasks-list" class="records-list"></ul>
+    </section>
+
+    <!-- Módulo: Users -->
+    <section id="users-section" class="module-section hidden">
+      <div class="card form-card">
+        <h2>Novo Usuário</h2>
+        <form id="user-form" class="entity-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="user-name">Nome *</label>
+              <input
+                type="text"
+                id="user-name"
+                name="name"
+                placeholder="Ex.: Maria Silva"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="user-course">Curso *</label>
+              <input
+                type="text"
+                id="user-course"
+                name="course"
+                placeholder="Ex.: Engenharia de Computação"
+                required
+              />
+            </div>
+            <div class="form-group form-group-small">
+              <label for="user-status">Status</label>
+              <select id="user-status" name="status">
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="create-user-btn" class="btn btn-primary">
+              Cadastrar Usuário
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="list-header">
+        <h2>Usuários Cadastrados</h2>
+        <button type="button" id="refresh-users-btn" class="btn btn-refresh">
+          Atualizar lista
+        </button>
+      </div>
+      <ul id="users-list" class="records-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
